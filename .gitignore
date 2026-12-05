@@ -1,0 +1,43 @@
+*.iml
+.gradle
+.kotlin/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# AI assistants and agents
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.mcp.json
+.cursor/
+.cursorrules
+.cursorignore
+.codex/
+.gemini/
+.windsurf/
+.windsurfrules
+.continue/
+.aider*
+.junie/
+.serena/
+.codegraph/
+.claude-mem/
+.github/copilot-instructions.md
+
+# graphify
+graphify-out/
+.graphify/
+graphify*.json
+graphify*.html
+
+# rtk
+.rtk/
+rtk*.log
