@@ -33,6 +33,7 @@ dependencies {
     implementation(project(":MC-DesignSystem"))
     // Navigation
     implementation(project(":MC-Navigation"))
+    implementation(project(":MC-Core"))
     implementation(project(":MC-Domain"))
 
     // hilt

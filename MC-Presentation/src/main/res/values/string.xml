@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="get_started">Get Started</string>
+    <string name="welcome_tagline">COMICS &amp; MCU</string>
+    <string name="welcome_eyebrow">THE INFINITY ARCHIVE</string>
+    <string name="welcome_watermark">MULTIVERSE</string>
+    <string name="welcome_title">EXPLORE THE\nMULTIVERSE</string>
+    <string name="welcome_body">Experience the complete MCU cinema timeline, dynamic hero palettes, and iconic Marvel Comics issues in one place.</string>
+</resources>

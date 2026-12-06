@@ -10,26 +10,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import dev.normansanchez.mc_designsystem.R
+import androidx.compose.ui.platform.LocalContext
+import dev.normansanchez.mc_designsystem.foundations.MCSpacing
+import dev.normansanchez.mc_core.localizable.AndroidLocalizable
 import dev.normansanchez.mc_designsystem.components.background.MCBackground
 import dev.normansanchez.mc_designsystem.components.button.MCButton
-import dev.normansanchez.mc_designsystem.components.button.MCButtonModel
-import dev.normansanchez.mc_designsystem.components.button.MCButtonType
 import dev.normansanchez.mc_designsystem.components.image.MCImage
 import dev.normansanchez.mc_designsystem.components.image.MCImageModel
 import dev.normansanchez.mc_designsystem.components.logo.MCLogo
 import dev.normansanchez.mc_designsystem.components.text.MCText
-import dev.normansanchez.mc_designsystem.components.text.MCTextColor
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
-import dev.normansanchez.mc_designsystem.components.text.MCTextType
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
 import dev.normansanchez.mc_designsystem.utilities.LightPreview
+import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.BODY_WIDTH_FRACTION
+import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.HERO_HEIGHT_FRACTION
+import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.WATERMARK_ALPHA
+import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.WATERMARK_SCALE
+import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.getInitialState
 
 /**
  * Entry screen: brand header on top, hero artwork filling the free space and the
@@ -38,30 +40,30 @@ import dev.normansanchez.mc_designsystem.utilities.LightPreview
 @Composable
 fun WelcomeScreen(
     modifier: Modifier = Modifier,
-    onGetStarted: () -> Unit = {}
+    uiState: WelcomeContract.State
 ) {
     MCBackground(modifier = modifier) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .safeDrawingPadding()
-                .padding(horizontal = 24.dp, vertical = 16.dp),
+                .padding(horizontal = MCSpacing.large, vertical = MCSpacing.medium),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            WelcomeHeader()
+            WelcomeHeader(tagline = uiState.tagline)
             WelcomeHero(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth()
+                    .fillMaxWidth(),
+                hero = uiState.hero
             )
-            WelcomeCopy(modifier = Modifier.padding(bottom = 8.dp))
+            WelcomeCopy(
+                modifier = Modifier.padding(bottom = MCSpacing.small),
+                uiState = uiState
+            )
             MCButton(
-                modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
-                model = MCButtonModel(
-                    text = "GET STARTED",
-                    type = MCButtonType.PRIMARY,
-                    onClick = onGetStarted
-                )
+                modifier = Modifier.fillMaxWidth().padding(top = MCSpacing.large),
+                model = uiState.cta
             )
         }
     }
@@ -69,7 +71,8 @@ fun WelcomeScreen(
 
 @Composable
 private fun WelcomeHeader(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    tagline: MCTextModel
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -77,14 +80,7 @@ private fun WelcomeHeader(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         MCLogo()
-        MCText(
-            model = MCTextModel(
-                "COMICS & MCU",
-                type = MCTextType.LABEL_MEDIUM,
-                color = MCTextColor.SECONDARY_TEXT,
-                isBold = true
-            )
-        )
+        MCText(model = tagline)
     }
 }
 
@@ -93,7 +89,8 @@ private fun WelcomeHeader(
  */
 @Composable
 private fun WelcomeHero(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hero: MCImageModel
 ) {
     Box(
         modifier = modifier.clipToBounds(),
@@ -102,30 +99,23 @@ private fun WelcomeHero(
         MCImage(
             modifier = Modifier
                 .fillMaxHeight(HERO_HEIGHT_FRACTION)
-                .padding(vertical = 16.dp),
-            model = MCImageModel(R.drawable.ironman)
+                .padding(vertical = MCSpacing.medium),
+            model = hero
         )
     }
 }
 
 @Composable
 private fun WelcomeCopy(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    uiState: WelcomeContract.State
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(MCSpacing.small)
     ) {
-        MCText(
-            model = MCTextModel(
-                "THE INFINITY ARCHIVE",
-                type = MCTextType.TITLE_MEDIUM,
-                color = MCTextColor.PRIMARY,
-                textAlign = TextAlign.Center,
-                isBold = true
-            )
-        )
+        MCText(model = uiState.eyebrow)
         Box(contentAlignment = Alignment.Center) {
             MCText(
                 modifier = Modifier.graphicsLayer {
@@ -133,49 +123,41 @@ private fun WelcomeCopy(
                     scaleY = WATERMARK_SCALE
                     alpha = WATERMARK_ALPHA
                 },
-                model = MCTextModel(
-                    "MULTIVERSE",
-                    type = MCTextType.DISPLAY_LARGE,
-                    color = MCTextColor.PRIMARY_TEXT,
-                    maxLines = 1
-                )
+                model = uiState.watermark
             )
-            MCText(
-                model = MCTextModel(
-                    "EXPLORE THE\nMULTIVERSE",
-                    type = MCTextType.DISPLAY_LARGE,
-                    color = MCTextColor.PRIMARY_TEXT,
-                    textAlign = TextAlign.Center
-                )
-            )
+            MCText(model = uiState.title)
         }
         MCText(
             modifier = Modifier
                 .fillMaxWidth(BODY_WIDTH_FRACTION)
-                .padding(top = 8.dp),
-            model = MCTextModel(
-                text = "Experience the complete MCU cinema timeline, dynamic hero palettes, and iconic Marvel Comics issues in one place.",
-                type = MCTextType.BODY_MEDIUM,
-                color = MCTextColor.SECONDARY_TEXT,
-                textAlign = TextAlign.Center
-            )
+                .padding(top = MCSpacing.small),
+            model = uiState.body
         )
     }
 }
 
-private const val WATERMARK_SCALE = 2.8f
-private const val WATERMARK_ALPHA = 0.08f
-private const val HERO_HEIGHT_FRACTION = 0.95f
-private const val BODY_WIDTH_FRACTION = 0.85f
+/**
+ * Builds the same initial state the view model uses, with strings read from the preview's resources.
+ */
+@Composable
+private fun rememberPreviewState(): WelcomeContract.State {
+    val context = LocalContext.current
+    return remember(context) {
+        getInitialState(
+            localizable = AndroidLocalizable(context),
+            onGetStartedClicked = {}
+        )
+    }
+}
 
 @LightPreview
 @Composable
 fun WelcomeScreenPreview() {
-    WelcomeScreen()
+    WelcomeScreen(uiState = rememberPreviewState())
 }
 
 @DarkPreview
 @Composable
 fun WelcomeScreenPreviewDark() {
-    WelcomeScreen()
+    WelcomeScreen(uiState = rememberPreviewState())
 }

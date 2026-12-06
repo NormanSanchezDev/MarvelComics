@@ -13,7 +13,7 @@ import dev.normansanchez.mc_designsystem.components.background.MCBackground
 import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextType
-import dev.normansanchez.mc_navigation.MCRoute
+import dev.normansanchez.mc_presentation.features.signin.navigation.SignInKey
 
 /**
  * Placeholder sign-in screen that shows what the callback link carried.
@@ -22,7 +22,7 @@ import dev.normansanchez.mc_navigation.MCRoute
  */
 @Composable
 fun SignInScreen(
-    route: MCRoute.SignIn,
+    key: SignInKey,
     modifier: Modifier = Modifier
 ) {
     MCBackground(modifier = modifier) {
@@ -34,9 +34,9 @@ fun SignInScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
         ) {
             MCText(model = MCTextModel(text = "SIGN IN", type = MCTextType.HEADLINE_LARGE))
-            route.email?.let { MCText(model = MCTextModel(text = it)) }
-            if (route.verified) MCText(model = MCTextModel(text = "Account verified"))
-            route.error?.let { MCText(model = MCTextModel(text = "Error: $it")) }
+            key.email?.let { MCText(model = MCTextModel(text = it)) }
+            if (key.verified) MCText(model = MCTextModel(text = "Account verified"))
+            key.error?.let { MCText(model = MCTextModel(text = "Error: $it")) }
         }
     }
 }

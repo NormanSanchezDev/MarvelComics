@@ -7,7 +7,8 @@ import androidx.navigation3.runtime.NavKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.normansanchez.mc_domain.callback.HandleCallbackUseCaseContract
 import dev.normansanchez.mc_domain.callback.SignInCallback
-import dev.normansanchez.mc_navigation.MCRoute
+import dev.normansanchez.mc_presentation.features.signin.navigation.SignInKey
+import dev.normansanchez.mc_presentation.features.welcome.navigation.WelcomeKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,13 +26,13 @@ import javax.inject.Inject
 data class AppEntryUiState(
     val startRoute: NavKey? = null,
     val processing: Boolean = false,
-    val signIn: MCRoute.SignIn? = null
+    val signIn: SignInKey? = null
 )
 
 /**
  * Root view model of the app, scoped to the activity and outside the navigation host.
  *
- * Decides the start route and turns callback links into a pending [MCRoute.SignIn].
+ * Decides the start route and turns callback links into a pending [SignInKey].
  * The last handled link is kept in [SavedStateHandle], so a recreated activity that still
  * carries the same intent does not open the sign-in screen twice.
  */
@@ -76,25 +77,25 @@ class AppEntryViewModel @Inject constructor(
     }
 
     private fun resolveStartRoute() {
-        mutableState.update { it.copy(startRoute = MCRoute.Welcome) }
+        mutableState.update { it.copy(startRoute = WelcomeKey) }
     }
 
-    private fun restoredSignIn(): MCRoute.SignIn? {
+    private fun restoredSignIn(): SignInKey? {
         val verified = saved.get<Boolean>(Saved.VERIFIED.name) ?: return null
-        return MCRoute.SignIn(
+        return SignInKey(
             email = saved[Saved.EMAIL.name],
             verified = verified,
             error = saved[Saved.ERROR.name]
         )
     }
 
-    private fun savePendingSignIn(route: MCRoute.SignIn?) {
+    private fun savePendingSignIn(route: SignInKey?) {
         saved[Saved.EMAIL.name] = route?.email
         saved[Saved.VERIFIED.name] = route?.verified
         saved[Saved.ERROR.name] = route?.error
     }
 
-    private fun SignInCallback.toRoute() = MCRoute.SignIn(
+    private fun SignInCallback.toRoute() = SignInKey(
         email = email,
         verified = verified,
         error = error
