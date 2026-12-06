@@ -54,15 +54,18 @@ data class MCButtonModel(
 
 /**
  * Design system button bound to `MarvelComicsTheme` colors, shapes and typography.
+ *
+ * @param uppercaseLabel Apply the standard uppercase treatment to the supplied label.
  */
 @Composable
 fun MCButton(
     modifier: Modifier = Modifier,
-    model: MCButtonModel
+    model: MCButtonModel,
+    uppercaseLabel: Boolean = true
 ) {
     val sizedModifier = modifier.defaultMinSize(minHeight = MIN_HEIGHT)
     val shape = MaterialTheme.shapes.small
-    val label: @Composable RowScope.() -> Unit = { MCButtonLabel(model.text) }
+    val label: @Composable RowScope.() -> Unit = { MCButtonLabel(if (uppercaseLabel) model.text.uppercase() else model.text) }
     when (model.type) {
         MCButtonType.PRIMARY -> Button(
             onClick = model.onClick,
@@ -114,7 +117,7 @@ fun MCButton(
 private fun MCButtonLabel(text: String) {
     MCText(
         model = MCTextModel(
-            text = text.uppercase(),
+            text = text,
             type = MCTextType.LABEL_LARGE,
             maxLines = 1,
             textAlign = TextAlign.Center

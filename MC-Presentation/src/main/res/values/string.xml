@@ -12,6 +12,7 @@
     <string name="main_tab_more">More</string>
     <string name="home_eyebrow">THE INFINITY ARCHIVE</string>
     <string name="home_subtitle">Your daily dose of the Marvel multiverse.</string>
+    <string name="home_movie_play_here">Play here</string>
     <string name="home_movie_close">Close</string>
     <string name="home_movie_facts">%1$d · %2$s · %3$s</string>
     <string name="home_recommended_movies_title">Recommended movies</string>

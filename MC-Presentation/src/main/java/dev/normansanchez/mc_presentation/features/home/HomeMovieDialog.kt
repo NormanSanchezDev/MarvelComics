@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -45,6 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import dev.normansanchez.mc_designsystem.animation.MCMotion
+import dev.normansanchez.mc_designsystem.components.button.MCButton
+import dev.normansanchez.mc_designsystem.components.button.MCButtonModel
 import dev.normansanchez.mc_designsystem.components.button.MCIconButton
 import dev.normansanchez.mc_designsystem.components.button.MCIconButtonModel
 import dev.normansanchez.mc_designsystem.components.button.MCIconButtonType
@@ -135,6 +138,7 @@ internal fun HomeMovieDialog(
 @Composable
 private fun MovieInformation(recommendation: HomeContract.Recommendation) {
     val movie = recommendation.movie
+    val uriHandler = LocalUriHandler.current
     Column(
         modifier = Modifier.fillMaxSize().background(posterShade)
             .padding(start = MCSpacing.large, end = MCSpacing.large, top = 64.dp, bottom = MCSpacing.large)
@@ -148,6 +152,14 @@ private fun MovieInformation(recommendation: HomeContract.Recommendation) {
         Spacer(Modifier.height(MCSpacing.small))
         MCText(model = MCTextModel(stringResource(R.string.movies_director), MCTextType.LABEL_MEDIUM))
         MCText(model = MCTextModel(movie.director, MCTextType.TITLE_MEDIUM, isBold = true))
+        MCButton(
+            modifier = Modifier.fillMaxWidth().padding(top = MCSpacing.small),
+            model = MCButtonModel(
+                text = stringResource(R.string.home_movie_play_here),
+                onClick = { uriHandler.openUri(movie.url) }
+            ),
+            uppercaseLabel = false
+        )
     }
 }
 
