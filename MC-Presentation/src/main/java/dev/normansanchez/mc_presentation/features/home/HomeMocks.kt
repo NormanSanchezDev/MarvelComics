@@ -4,19 +4,6 @@ import androidx.annotation.DrawableRes
 import dev.normansanchez.mc_presentation.R
 
 /**
- * Movie shown in the recommended carousel.
- *
- * @property title Release title.
- * @property year Release year.
- * @property poster Artwork drawable.
- */
-data class HomeMovie(
-    val title: String,
-    val year: Int,
-    @param:DrawableRes val poster: Int
-)
-
-/**
  * Comic shown in the most visited list.
  *
  * @property title Series name and issue number.
@@ -37,15 +24,6 @@ data class HomeComic(
  * Placeholder Home content until the movies and comics APIs are wired.
  */
 object HomeMocks {
-
-    val recommendedMovies = listOf(
-        HomeMovie(title = "Iron Man", year = 2008, poster = R.drawable.home_background_secondary),
-        HomeMovie(title = "The Avengers", year = 2012, poster = R.drawable.home_poster_the_avengers),
-        HomeMovie(title = "Captain America: The Winter Soldier", year = 2014, poster = R.drawable.home_poster_the_winter_soldier),
-        HomeMovie(title = "Guardians of the Galaxy", year = 2014, poster = R.drawable.home_poster_guardians_of_the_galaxy),
-        HomeMovie(title = "Thor: Ragnarok", year = 2017, poster = R.drawable.home_poster_thor_ragnarok),
-        HomeMovie(title = "Avengers: Endgame", year = 2019, poster = R.drawable.home_poster_avengers_endgame)
-    )
 
     val mostVisitedComics = listOf(
         HomeComic(

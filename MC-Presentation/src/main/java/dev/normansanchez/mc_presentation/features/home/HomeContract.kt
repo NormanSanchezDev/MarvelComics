@@ -6,6 +6,7 @@ import dev.normansanchez.mc_designsystem.components.comic.MCComicBannerModel
 import dev.normansanchez.mc_designsystem.components.image.MCImageModel
 import dev.normansanchez.mc_designsystem.components.list.MCRankedItemModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
+import dev.normansanchez.mc_presentation.features.movies.MovieFeature
 
 interface HomeContract : MVI<HomeContract.State, HomeContract.Effect, HomeContract.Event> {
 
@@ -28,11 +29,13 @@ interface HomeContract : MVI<HomeContract.State, HomeContract.Effect, HomeContra
         val title: MCTextModel,
         val subtitle: MCTextModel,
         val recommendedMoviesTitle: MCTextModel,
-        val recommendedMovies: List<MCCarouselItemModel>,
+        val recommendedMovies: List<Recommendation>,
         val timelineBanner: MCComicBannerModel,
         val mostVisitedComicsTitle: MCTextModel,
         val mostVisitedComics: List<MCRankedItemModel>
     )
+
+    data class Recommendation(val movie: MovieFeature, val card: MCCarouselItemModel, val facts: String)
 
     sealed interface Effect
 

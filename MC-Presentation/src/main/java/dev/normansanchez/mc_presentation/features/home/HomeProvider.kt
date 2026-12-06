@@ -11,6 +11,8 @@ import dev.normansanchez.mc_designsystem.components.text.MCTextColor
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextType
 import dev.normansanchez.mc_presentation.R
+import dev.normansanchez.mc_presentation.features.movies.MovieFeature
+import dev.normansanchez.mc_presentation.features.movies.MoviesMocks
 
 /**
  * Builds every model [HomeScreen] renders.
@@ -21,7 +23,7 @@ object HomeProvider {
 
     fun getInitialState(
         localizable: Localizable,
-        movies: List<HomeMovie> = HomeMocks.recommendedMovies,
+        movies: List<MovieFeature> = MoviesMocks.saga,
         comics: List<HomeComic> = HomeMocks.mostVisitedComics
     ) = HomeContract.State(
         background = MCImageModel(
@@ -44,7 +46,18 @@ object HomeProvider {
             color = MCTextColor.SECONDARY_TEXT
         ),
         recommendedMoviesTitle = sectionTitle(localizable.localized(R.string.home_recommended_movies_title)),
-        recommendedMovies = movies.map { it.toCarouselItem() },
+        recommendedMovies = movies.map { movie ->
+            HomeContract.Recommendation(
+                movie = movie,
+                card = movie.toCarouselItem(),
+                facts = localizable.localized(
+                    R.string.home_movie_facts,
+                    movie.releaseYear,
+                    localizable.localized(R.string.movies_runtime, movie.runtimeMinutes),
+                    localizable.localized(R.string.movies_phase, movie.phase)
+                )
+            )
+        },
         timelineBanner = MCComicBannerModel(
             tag = MCTextModel(
                 text = localizable.localized(R.string.home_timeline_tag),
@@ -73,10 +86,10 @@ object HomeProvider {
         isBold = true
     )
 
-    private fun HomeMovie.toCarouselItem() = MCCarouselItemModel(
+    private fun MovieFeature.toCarouselItem() = MCCarouselItemModel(
         image = MCImageModel(image = poster, contentDescription = title),
         title = MCTextModel(text = title, type = MCTextType.TITLE_MEDIUM, maxLines = 2, isBold = true),
-        subtitle = MCTextModel(text = year.toString(), type = MCTextType.LABEL_MEDIUM)
+        subtitle = MCTextModel(text = releaseYear.toString(), type = MCTextType.LABEL_MEDIUM)
     )
 
     private fun HomeComic.toRankedItem(position: Int, localizable: Localizable) = MCRankedItemModel(
