@@ -26,6 +26,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network)
     // compose implementation
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.runtime)

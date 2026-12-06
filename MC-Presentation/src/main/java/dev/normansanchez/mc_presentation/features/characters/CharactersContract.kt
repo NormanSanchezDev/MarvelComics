@@ -1,5 +1,6 @@
 package dev.normansanchez.mc_presentation.features.characters
 
+import dev.normansanchez.mc_domain.characters.CharacterSummary
 import dev.normansanchez.mc_core.generics.MVI
 import dev.normansanchez.mc_designsystem.components.image.MCImageModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
@@ -18,10 +19,19 @@ interface CharactersContract : MVI<CharactersContract.State, CharactersContract.
         val background: MCImageModel,
         val eyebrow: MCTextModel,
         val title: MCTextModel,
-        val subtitle: MCTextModel
+        val subtitle: MCTextModel,
+        val query: String = "",
+        val results: List<CharacterSummary> = emptyList(),
+        val loading: Boolean = true,
+        val hasCatalog: Boolean = false,
+        val failed: Boolean = false
     )
 
     sealed interface Effect
 
-    sealed interface Event
+    sealed interface Event {
+        data class Search(val value: String) : Event
+        data object Open : Event
+        data object Retry : Event
+    }
 }

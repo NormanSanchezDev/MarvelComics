@@ -11,14 +11,21 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dev.normansanchez.mc_navigation.MCNavEntryInstaller
 import dev.normansanchez.mc_navigation.MCNavigator
+import dev.normansanchez.mc_presentation.features.characters.CharacterDetailRoute
 import dev.normansanchez.mc_presentation.features.main.MainRoute
 import javax.inject.Inject
+
+@kotlinx.serialization.Serializable
+internal data class CharacterDetailKey(val id: Int) : NavKey
 
 internal class MainNavEntryInstaller @Inject constructor() : MCNavEntryInstaller {
 
     override fun EntryProviderScope<NavKey>.install(navigator: MCNavigator) {
         entry<MainKey> {
-            MainRoute(modifier = Modifier.fillMaxSize())
+            MainRoute(modifier = Modifier.fillMaxSize(), onCharacter = { navigator.navigate(CharacterDetailKey(it)) })
+        }
+        entry<CharacterDetailKey> { key ->
+            CharacterDetailRoute(key.id, onBack = { navigator.back() })
         }
     }
 }

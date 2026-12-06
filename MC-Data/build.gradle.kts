@@ -1,4 +1,6 @@
 plugins {
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
     alias(libs.plugins.android.library)
 }
 
@@ -23,6 +25,12 @@ android {
 }
 
 dependencies {
+    implementation(project(":MC-Domain"))
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
     // retrofit
     implementation(libs.retrofit)
     implementation(libs.kotlinx.serialization.core)

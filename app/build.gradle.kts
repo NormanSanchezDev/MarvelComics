@@ -45,6 +45,8 @@ android {
 
 dependencies {
     // Modules
+    implementation(project(":MC-Data"))
+    implementation(project(":MC-Domain"))
     implementation(project(":MC-DesignSystem"))
     implementation(project(":MC-Presentation"))
     implementation(project(":MC-Navigation"))

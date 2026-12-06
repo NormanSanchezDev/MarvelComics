@@ -23,6 +23,7 @@ android {
 }
 
 dependencies {
+    api(libs.coroutines.core)
     implementation(libs.javax.inject)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)

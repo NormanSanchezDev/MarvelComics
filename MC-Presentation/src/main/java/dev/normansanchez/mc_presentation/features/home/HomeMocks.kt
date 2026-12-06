@@ -40,11 +40,11 @@ object HomeMocks {
 
     val recommendedMovies = listOf(
         HomeMovie(title = "Iron Man", year = 2008, poster = R.drawable.home_background_secondary),
-        HomeMovie(title = "The Avengers", year = 2012, poster = R.drawable.home_background),
-        HomeMovie(title = "Captain America: The Winter Soldier", year = 2014, poster = R.drawable.movies_background),
-        HomeMovie(title = "Guardians of the Galaxy", year = 2014, poster = R.drawable.series_background),
-        HomeMovie(title = "Thor: Ragnarok", year = 2017, poster = R.drawable.movies_background_secondary),
-        HomeMovie(title = "Avengers: Endgame", year = 2019, poster = R.drawable.home_background_img)
+        HomeMovie(title = "The Avengers", year = 2012, poster = R.drawable.home_poster_the_avengers),
+        HomeMovie(title = "Captain America: The Winter Soldier", year = 2014, poster = R.drawable.home_poster_the_winter_soldier),
+        HomeMovie(title = "Guardians of the Galaxy", year = 2014, poster = R.drawable.home_poster_guardians_of_the_galaxy),
+        HomeMovie(title = "Thor: Ragnarok", year = 2017, poster = R.drawable.home_poster_thor_ragnarok),
+        HomeMovie(title = "Avengers: Endgame", year = 2019, poster = R.drawable.home_poster_avengers_endgame)
     )
 
     val mostVisitedComics = listOf(

@@ -11,6 +11,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  */
 @Composable
 fun MainRoute(
+    onCharacter: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: MainViewModel = hiltViewModel()
 ) {
@@ -18,6 +19,7 @@ fun MainRoute(
     MainScreen(
         uiState = state,
         onEvent = viewModel::event,
+        onCharacter = onCharacter,
         modifier = modifier
     )
 }

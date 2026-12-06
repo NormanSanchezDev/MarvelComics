@@ -34,6 +34,7 @@ import dev.normansanchez.mc_presentation.features.series.SeriesRoute
 fun MainScreen(
     uiState: MainContract.State,
     onEvent: (MainContract.Event) -> Unit,
+    onCharacter: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     MCNavigationScaffold(
@@ -43,7 +44,7 @@ fun MainScreen(
         onSelect = { id -> onEvent(MainContract.Event.OnTabSelected(id)) },
     ) { safeArea ->
         AnimatedContent(targetState = uiState.selected, label = "MainTabContent") { tab ->
-            MainTabContent(tab = tab, safeArea = safeArea)
+            MainTabContent(tab = tab, safeArea = safeArea, onCharacter = onCharacter)
         }
     }
 }
@@ -57,7 +58,8 @@ fun MainScreen(
 @Composable
 private fun MainTabContent(
     tab: MainTab,
-    safeArea: PaddingValues
+    safeArea: PaddingValues,
+    onCharacter: (Int) -> Unit
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val contentPadding = PaddingValues(
@@ -68,7 +70,7 @@ private fun MainTabContent(
     )
     when (tab) {
         MainTab.HOME -> HomeRoute(contentPadding = contentPadding)
-        MainTab.CHARACTERS -> CharactersRoute(contentPadding = contentPadding)
+        MainTab.CHARACTERS -> CharactersRoute(contentPadding = contentPadding, onCharacter = onCharacter)
         MainTab.MOVIES -> MoviesRoute(contentPadding = contentPadding)
         MainTab.SERIES -> SeriesRoute(contentPadding = contentPadding)
         MainTab.MORE -> MoreRoute(contentPadding = contentPadding)
