@@ -12,6 +12,12 @@
     <string name="main_tab_more">More</string>
     <string name="home_eyebrow">THE INFINITY ARCHIVE</string>
     <string name="home_subtitle">Your daily dose of the Marvel multiverse.</string>
+    <string name="home_recommended_movies_title">Recommended movies</string>
+    <string name="home_timeline_tag">PSST, TRUE BELIEVER!</string>
+    <string name="home_timeline_message">Want to know how to watch the whole Marvel Universe from the very first movie?</string>
+    <string name="home_timeline_action">SHOW ME THE ORDER!</string>
+    <string name="home_most_visited_title">Most visited comics</string>
+    <string name="home_comic_visits">%1$s visits</string>
     <string name="characters_eyebrow">THE ROSTER</string>
     <string name="characters_subtitle">Heroes, villains and everyone in between.</string>
     <string name="movies_eyebrow">THE SAGA</string>

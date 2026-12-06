@@ -12,6 +12,7 @@ val ComicGold = Color(0xFFFFD969)
 val ComicGoldDark = Color(0xFFFFCD37)
 val ComicGoldContainerLight = Color(0xFFFFE082)
 val ComicGoldContainerDark = Color(0xFF5D4600)
+val ComicInk = Color(0xFF111114)
 
 val HeroBlue = Color(0xFF1565C0)
 val HeroBlueLight = Color(0xFF90CAF9)

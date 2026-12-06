@@ -1,7 +1,10 @@
 package dev.normansanchez.mc_presentation.features.home
 
 import dev.normansanchez.mc_core.generics.MVI
+import dev.normansanchez.mc_designsystem.components.carousel.MCCarouselItemModel
+import dev.normansanchez.mc_designsystem.components.comic.MCComicBannerModel
 import dev.normansanchez.mc_designsystem.components.image.MCImageModel
+import dev.normansanchez.mc_designsystem.components.list.MCRankedItemModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 
 interface HomeContract : MVI<HomeContract.State, HomeContract.Effect, HomeContract.Event> {
@@ -13,12 +16,22 @@ interface HomeContract : MVI<HomeContract.State, HomeContract.Effect, HomeContra
      * @property eyebrow Small label above the title.
      * @property title Headline of the tab.
      * @property subtitle Short description under the title.
+     * @property recommendedMoviesTitle Header of the recommended movies carousel.
+     * @property recommendedMovies Cards of the recommended movies carousel.
+     * @property timelineBanner Comic panel that invites the user to the watch order guide.
+     * @property mostVisitedComicsTitle Header of the most visited comics list.
+     * @property mostVisitedComics Rows of the most visited comics list, best first.
      */
     data class State(
         val background: MCImageModel,
         val eyebrow: MCTextModel,
         val title: MCTextModel,
-        val subtitle: MCTextModel
+        val subtitle: MCTextModel,
+        val recommendedMoviesTitle: MCTextModel,
+        val recommendedMovies: List<MCCarouselItemModel>,
+        val timelineBanner: MCComicBannerModel,
+        val mostVisitedComicsTitle: MCTextModel,
+        val mostVisitedComics: List<MCRankedItemModel>
     )
 
     sealed interface Effect
