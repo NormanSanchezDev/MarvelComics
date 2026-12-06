@@ -1,5 +1,6 @@
 package dev.normansanchez.mc_presentation.features.welcome
 
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import dev.normansanchez.mc_core.localizable.Localizable
 import dev.normansanchez.mc_designsystem.components.button.MCButtonModel
@@ -43,7 +44,10 @@ object WelcomeProvider {
         isBold = true
     )
 
-    private fun hero() = MCImageModel(image = DesignSystemR.drawable.ironman)
+    private fun hero() = MCImageModel(
+        image = DesignSystemR.drawable.ironman,
+        contentScale = ContentScale.Fit
+    )
 
     private fun eyebrow(localizable: Localizable) = MCTextModel(
         text = localizable.localized(R.string.welcome_eyebrow),

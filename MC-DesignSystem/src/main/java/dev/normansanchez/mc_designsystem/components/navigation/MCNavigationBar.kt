@@ -16,13 +16,14 @@ import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.ui.graphics.Color
+import dev.normansanchez.mc_designsystem.foundations.MarvelRed
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.FloatingToolbarScrollBehavior
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -37,7 +38,6 @@ import androidx.compose.ui.unit.dp
 import dev.normansanchez.mc_designsystem.components.tooltip.MCTooltip
 import dev.normansanchez.mc_designsystem.foundations.MCIconSize
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
-import dev.normansanchez.mc_designsystem.theme.MarvelComicsTheme
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
 import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
@@ -52,7 +52,7 @@ object MCNavigationBarDefaults {
 }
 
 /**
- * Floating bottom navigation: an ink pill with three to five icon destinations and an
+ * Floating bottom navigation: a Marvel red pill with white icons; the selected destination is a white circle with a red icon and an
  * optional floating action button beside it.
  *
  * Each destination shows its label in a tooltip and exposes it to screen readers as a tab.
@@ -77,10 +77,9 @@ fun MCNavigationBar(
 ) {
     require(items.size in 3..5) { "Navigation requires three to five destinations" }
     require(items.map { it.id }.distinct().size == items.size) { "Destination ids must be unique" }
-    val extended = MarvelComicsTheme.extendedColors
     val colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
-        toolbarContainerColor = extended.ink,
-        toolbarContentColor = extended.onInk,
+        toolbarContainerColor = MarvelRed,
+        toolbarContentColor = Color.White,
     )
     val destinations: @Composable RowScope.() -> Unit = {
         items.forEach { item ->
@@ -120,7 +119,6 @@ private fun MCNavigationDestination(
     selected: Boolean,
     onSelect: (Int) -> Unit
 ) {
-    val scheme = MaterialTheme.colorScheme
     MCTooltip(label = item.label) {
         IconToggleButton(
             checked = selected,
@@ -130,9 +128,9 @@ private fun MCNavigationDestination(
                 this.selected = selected
             },
             colors = IconButtonDefaults.iconToggleButtonColors(
-                contentColor = MarvelComicsTheme.extendedColors.onInk,
-                checkedContainerColor = scheme.secondaryContainer,
-                checkedContentColor = scheme.onSecondaryContainer,
+                contentColor = Color.White,
+                checkedContainerColor = Color.White,
+                checkedContentColor = MarvelRed,
             ),
         ) {
             Icon(
@@ -145,7 +143,7 @@ private fun MCNavigationDestination(
 }
 
 /**
- * Primary-colored floating action button docked next to the toolbar.
+ * White floating action button with a red icon, docked next to the toolbar.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -153,12 +151,11 @@ private fun MCNavigationFabButton(
     fab: MCNavigationFab,
     onClick: () -> Unit
 ) {
-    val scheme = MaterialTheme.colorScheme
     MCTooltip(label = fab.label) {
         FloatingToolbarDefaults.StandardFloatingActionButton(
             onClick = onClick,
-            containerColor = scheme.primary,
-            contentColor = scheme.onPrimary,
+            containerColor = Color.White,
+            contentColor = MarvelRed,
         ) {
             Icon(
                 imageVector = fab.icon,

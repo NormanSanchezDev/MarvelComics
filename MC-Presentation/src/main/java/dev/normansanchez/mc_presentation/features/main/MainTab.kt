@@ -23,7 +23,7 @@ import dev.normansanchez.mc_presentation.R
  * @property selectedIcon Icon while the tab is selected.
  */
 enum class MainTab(
-    @StringRes val label: Int,
+    @param:StringRes val label: Int,
     val icon: ImageVector,
     val selectedIcon: ImageVector
 ) {

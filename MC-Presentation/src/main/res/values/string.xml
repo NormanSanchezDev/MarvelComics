@@ -10,5 +10,15 @@
     <string name="main_tab_movies">Movies</string>
     <string name="main_tab_series">Series</string>
     <string name="main_tab_more">More</string>
+    <string name="home_eyebrow">THE INFINITY ARCHIVE</string>
+    <string name="home_subtitle">Your daily dose of the Marvel multiverse.</string>
+    <string name="characters_eyebrow">THE ROSTER</string>
+    <string name="characters_subtitle">Heroes, villains and everyone in between.</string>
+    <string name="movies_eyebrow">THE SAGA</string>
+    <string name="movies_subtitle">Every MCU film, in release and timeline order.</string>
+    <string name="series_eyebrow">STREAMING</string>
+    <string name="series_subtitle">Live action and animated series from across the multiverse.</string>
+    <string name="more_eyebrow">SETTINGS &amp; INFO</string>
+    <string name="more_subtitle">Preferences, about and credits.</string>
     <string name="welcome_body">Experience the complete MCU cinema timeline, dynamic hero palettes, and iconic Marvel Comics issues in one place.</string>
 </resources>

@@ -1,25 +1,28 @@
 package dev.normansanchez.mc_presentation.features.main
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import dev.normansanchez.mc_core.localizable.AndroidLocalizable
 import dev.normansanchez.mc_designsystem.components.navigation.LocalMCNavigationBarClearance
 import dev.normansanchez.mc_designsystem.components.navigation.MCNavigationScaffold
-import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
 import dev.normansanchez.mc_designsystem.utilities.LightPreview
+import dev.normansanchez.mc_presentation.features.characters.CharactersRoute
+import dev.normansanchez.mc_presentation.features.home.HomeRoute
+import dev.normansanchez.mc_presentation.features.more.MoreRoute
+import dev.normansanchez.mc_presentation.features.movies.MoviesRoute
+import dev.normansanchez.mc_presentation.features.series.SeriesRoute
 
 /**
  * Main shell: the selected tab's content above the floating bottom bar.
@@ -38,31 +41,37 @@ fun MainScreen(
         items = uiState.tabs,
         selectedId = uiState.selected.ordinal,
         onSelect = { id -> onEvent(MainContract.Event.OnTabSelected(id)) },
-    ) { padding ->
+    ) { safeArea ->
         AnimatedContent(targetState = uiState.selected, label = "MainTabContent") { tab ->
-            MainTabPlaceholder(uiState = uiState, tab = tab, padding = padding)
+            MainTabContent(tab = tab, safeArea = safeArea)
         }
     }
 }
 
 /**
- * Centered headline shown until each tab has its own feature screen.
+ * Feature screen of [tab], drawn edge to edge.
+ *
+ * Only the content stays inside the safe area: [safeArea] from the scaffold, the floating
+ * bottom bar clearance and the screen margins all go into the screen's content padding.
  */
 @Composable
-private fun MainTabPlaceholder(
-    uiState: MainContract.State,
+private fun MainTabContent(
     tab: MainTab,
-    padding: PaddingValues
+    safeArea: PaddingValues
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(padding)
-            .padding(bottom = LocalMCNavigationBarClearance.current)
-            .padding(MCSpacing.large),
-        contentAlignment = Alignment.Center
-    ) {
-        uiState.titles[tab]?.let { title -> MCText(model = title) }
+    val layoutDirection = LocalLayoutDirection.current
+    val contentPadding = PaddingValues(
+        start = safeArea.calculateStartPadding(layoutDirection) + MCSpacing.large,
+        top = safeArea.calculateTopPadding() + MCSpacing.large,
+        end = safeArea.calculateEndPadding(layoutDirection) + MCSpacing.large,
+        bottom = safeArea.calculateBottomPadding() + LocalMCNavigationBarClearance.current + MCSpacing.large
+    )
+    when (tab) {
+        MainTab.HOME -> HomeRoute(contentPadding = contentPadding)
+        MainTab.CHARACTERS -> CharactersRoute(contentPadding = contentPadding)
+        MainTab.MOVIES -> MoviesRoute(contentPadding = contentPadding)
+        MainTab.SERIES -> SeriesRoute(contentPadding = contentPadding)
+        MainTab.MORE -> MoreRoute(contentPadding = contentPadding)
     }
 }
 
