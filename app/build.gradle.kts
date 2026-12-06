@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -45,6 +47,7 @@ dependencies {
     // Modules
     implementation(project(":MC-DesignSystem"))
     implementation(project(":MC-Presentation"))
+    implementation(project(":MC-Navigation"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
@@ -58,6 +61,9 @@ dependencies {
 
     // Hilt
     implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

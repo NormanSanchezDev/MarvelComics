@@ -37,7 +37,8 @@ import dev.normansanchez.mc_designsystem.utilities.LightPreview
  */
 @Composable
 fun WelcomeScreen(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onGetStarted: () -> Unit = {}
 ) {
     MCBackground(modifier = modifier) {
         Column(
@@ -59,9 +60,7 @@ fun WelcomeScreen(
                 model = MCButtonModel(
                     text = "GET STARTED",
                     type = MCButtonType.PRIMARY,
-                    onClick = {
-
-                    }
+                    onClick = onGetStarted
                 )
             )
         }
