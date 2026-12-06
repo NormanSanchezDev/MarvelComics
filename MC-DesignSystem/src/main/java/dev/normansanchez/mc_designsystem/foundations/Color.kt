@@ -1,4 +1,4 @@
-package dev.normansanchez.mc_designsystem.theme
+package dev.normansanchez.mc_designsystem.foundations
 
 import androidx.compose.ui.graphics.Color
 
@@ -8,8 +8,8 @@ val MarvelRedLight = Color(0xFFFF6E6E)
 val MarvelRedContainerLight = Color(0xFFFFDAD6)
 val MarvelRedContainerDark = Color(0xFF93000A)
 
-val ComicGold = Color(0xFFF5C518)
-val ComicGoldDark = Color(0xFFB38B00)
+val ComicGold = Color(0xFFFFD969)
+val ComicGoldDark = Color(0xFFFFCD37)
 val ComicGoldContainerLight = Color(0xFFFFE082)
 val ComicGoldContainerDark = Color(0xFF5D4600)
 

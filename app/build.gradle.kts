@@ -44,6 +44,7 @@ android {
 dependencies {
     // Modules
     implementation(project(":MC-DesignSystem"))
+    implementation(project(":MC-Presentation"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))

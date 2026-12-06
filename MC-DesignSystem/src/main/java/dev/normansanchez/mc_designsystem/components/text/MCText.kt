@@ -1,4 +1,4 @@
-package dev.normansanchez.mc_designsystem.foundations
+package dev.normansanchez.mc_designsystem.components.text
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,9 +9,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,9 +49,14 @@ enum class MCTextType {
  * Color variants of [MCText], each bound to a role of the active `MaterialTheme.colorScheme`.
  *
  * [DEFAULT] keeps the content color provided by the enclosing surface.
+ * [PRIMARY_TEXT], [SECONDARY_TEXT] and [DISABLED_TEXT] are semantic roles for regular,
+ * supporting and disabled text; prefer them over raw color roles for body copy.
  */
 enum class MCTextColor {
     DEFAULT,
+    PRIMARY_TEXT,
+    SECONDARY_TEXT,
+    DISABLED_TEXT,
     ON_BACKGROUND,
     ON_SURFACE,
     ON_SURFACE_VARIANT,
@@ -72,6 +83,9 @@ enum class MCTextColor {
  * @property color Color role resolved from the theme.
  * @property maxLines Maximum number of visible lines.
  * @property textAlign Optional horizontal alignment.
+ * @property enabledHTML Parses [text] as HTML; `<b>` segments render bold in the theme primary color
+ * and line breaks (`\n`) are preserved.
+ * @property isBold Forces `FontWeight.ExtraBold`; when false the weight of [type] is kept.
  */
 data class MCTextModel(
     val text: String,
@@ -79,6 +93,8 @@ data class MCTextModel(
     val color: MCTextColor = MCTextColor.DEFAULT,
     val maxLines: Int = Int.MAX_VALUE,
     val textAlign: TextAlign? = null,
+    val enabledHTML: Boolean = false,
+    val isBold: Boolean = false,
 )
 
 /**
@@ -89,15 +105,36 @@ fun MCText(
     modifier: Modifier = Modifier,
     model: MCTextModel,
 ) {
+    val highlightColor = MaterialTheme.colorScheme.primary
+    val annotatedText = remember(model.text, model.enabledHTML, highlightColor) {
+        if (model.enabledHTML) model.text.toHighlightedHtml(highlightColor)
+        else AnnotatedString(model.text)
+    }
     Text(
-        text = model.text,
+        text = annotatedText,
         modifier = modifier,
         style = model.type.toTextStyle(),
         color = model.color.toColor(),
         maxLines = model.maxLines,
         overflow = TextOverflow.Ellipsis,
         textAlign = model.textAlign,
+        fontWeight = if (model.isBold) FontWeight.ExtraBold else null
     )
+}
+
+/**
+ * Parses this HTML string and paints every bold segment with [highlightColor].
+ *
+ * HTML collapses raw line breaks, so `\n` is converted to `<br>` before parsing.
+ */
+private fun String.toHighlightedHtml(highlightColor: Color): AnnotatedString {
+    val parsed = AnnotatedString.fromHtml(replace("\n", "<br>"))
+    return buildAnnotatedString {
+        append(parsed)
+        parsed.spanStyles
+            .filter { it.item.fontWeight == FontWeight.Bold }
+            .forEach { addStyle(SpanStyle(color = highlightColor), it.start, it.end) }
+    }
 }
 
 /**
@@ -127,6 +164,11 @@ fun MCTextType.toTextStyle(): TextStyle {
 }
 
 /**
+ * Opacity Material 3 applies to disabled content.
+ */
+private const val DISABLED_TEXT_ALPHA = 0.38f
+
+/**
  * Resolves the theme [Color] for this role, or [Color.Unspecified] for [MCTextColor.DEFAULT].
  */
 @Composable
@@ -135,6 +177,9 @@ fun MCTextColor.toColor(): Color {
     val colors = MaterialTheme.colorScheme
     return when (this) {
         MCTextColor.DEFAULT -> Color.Unspecified
+        MCTextColor.PRIMARY_TEXT -> colors.onSurface
+        MCTextColor.SECONDARY_TEXT -> colors.onSurfaceVariant
+        MCTextColor.DISABLED_TEXT -> colors.onSurface.copy(alpha = DISABLED_TEXT_ALPHA)
         MCTextColor.ON_BACKGROUND -> colors.onBackground
         MCTextColor.ON_SURFACE -> colors.onSurface
         MCTextColor.ON_SURFACE_VARIANT -> colors.onSurfaceVariant

@@ -26,6 +26,9 @@ android {
 }
 
 dependencies {
+    // DS implementation
+    implementation(project(":MC-DesignSystem"))
+
     // compose implementation
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

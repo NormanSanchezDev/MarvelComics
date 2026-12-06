@@ -1,14 +1,40 @@
 package dev.normansanchez.mc_designsystem.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.MaterialTheme
+import dev.normansanchez.mc_designsystem.foundations.ComicGold
+import dev.normansanchez.mc_designsystem.foundations.ComicGoldContainerDark
+import dev.normansanchez.mc_designsystem.foundations.ComicGoldContainerLight
+import dev.normansanchez.mc_designsystem.foundations.ComicGoldDark
+import dev.normansanchez.mc_designsystem.foundations.DarkBackground
+import dev.normansanchez.mc_designsystem.foundations.DarkOnSurface
+import dev.normansanchez.mc_designsystem.foundations.DarkOnSurfaceVariant
+import dev.normansanchez.mc_designsystem.foundations.DarkOutline
+import dev.normansanchez.mc_designsystem.foundations.DarkSurface
+import dev.normansanchez.mc_designsystem.foundations.DarkSurfaceVariant
+import dev.normansanchez.mc_designsystem.foundations.HeroBlue
+import dev.normansanchez.mc_designsystem.foundations.HeroBlueContainerDark
+import dev.normansanchez.mc_designsystem.foundations.HeroBlueContainerLight
+import dev.normansanchez.mc_designsystem.foundations.HeroBlueLight
+import dev.normansanchez.mc_designsystem.foundations.LightBackground
+import dev.normansanchez.mc_designsystem.foundations.LightOnSurface
+import dev.normansanchez.mc_designsystem.foundations.LightOnSurfaceVariant
+import dev.normansanchez.mc_designsystem.foundations.LightOutline
+import dev.normansanchez.mc_designsystem.foundations.LightSurface
+import dev.normansanchez.mc_designsystem.foundations.LightSurfaceVariant
+import dev.normansanchez.mc_designsystem.foundations.MarvelRed
+import dev.normansanchez.mc_designsystem.foundations.MarvelRedContainerDark
+import dev.normansanchez.mc_designsystem.foundations.MarvelRedContainerLight
+import dev.normansanchez.mc_designsystem.foundations.MarvelRedLight
+import dev.normansanchez.mc_designsystem.foundations.MarvelShapes
+import dev.normansanchez.mc_designsystem.foundations.MarvelTypography
 
 val MarvelLightColorScheme = lightColorScheme(
     primary = MarvelRed,
@@ -48,8 +74,8 @@ val MarvelLightColorScheme = lightColorScheme(
 )
 
 val MarvelDarkColorScheme = darkColorScheme(
-    primary = MarvelRedLight,
-    onPrimary = Color(0xFF690005),
+    primary = MarvelRed,
+    onPrimary = Color.White,
     primaryContainer = MarvelRedContainerDark,
     onPrimaryContainer = Color(0xFFFFDAD6),
 
@@ -87,7 +113,7 @@ val MarvelDarkColorScheme = darkColorScheme(
 @Composable
 fun MarvelComicsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -102,6 +128,7 @@ fun MarvelComicsTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
+        shapes = MarvelShapes,
         typography = MarvelTypography,
         content = content
     )
