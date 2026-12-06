@@ -5,5 +5,10 @@
     <string name="welcome_eyebrow">THE INFINITY ARCHIVE</string>
     <string name="welcome_watermark">MULTIVERSE</string>
     <string name="welcome_title">EXPLORE THE\nMULTIVERSE</string>
+    <string name="main_tab_home">Home</string>
+    <string name="main_tab_characters">Characters</string>
+    <string name="main_tab_movies">Movies</string>
+    <string name="main_tab_series">Series</string>
+    <string name="main_tab_more">More</string>
     <string name="welcome_body">Experience the complete MCU cinema timeline, dynamic hero palettes, and iconic Marvel Comics issues in one place.</string>
 </resources>

@@ -30,7 +30,7 @@ interface WelcomeContract: MVI<WelcomeContract.State, WelcomeContract.Effect, We
     )
 
     sealed interface Effect {
-        data object NavigateToSignIn : Effect
+        data object NavigateToMain : Effect
     }
 
     sealed interface Event {

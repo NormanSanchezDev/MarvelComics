@@ -20,7 +20,6 @@ material-design-three = "1.5.0-rc01"
 lottie-version = "6.7.1"
 nav3Core = "1.2.2"
 lifecycle-viewmodel-ktx = "2.11.1"
-runtime = "1.22.1"
 kotlinxSerialization = "1.13.0"
 javaxInject = "1"
 retrofit = "2.9.0"
@@ -60,7 +59,7 @@ androidx-compose-material-icons-extended = { group = "androidx.compose.material"
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material-design-three" }
 lottie = { group = "com.airbnb.android", name = "lottie-compose", version.ref = "lottie-version" }
 androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycle-viewmodel-ktx" }
-androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

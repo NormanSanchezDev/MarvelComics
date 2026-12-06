@@ -11,7 +11,7 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dev.normansanchez.mc_navigation.MCNavEntryInstaller
 import dev.normansanchez.mc_navigation.MCNavigator
-import dev.normansanchez.mc_presentation.features.signin.navigation.SignInKey
+import dev.normansanchez.mc_presentation.features.main.navigation.MainKey
 import dev.normansanchez.mc_presentation.features.welcome.WelcomeRoute
 import javax.inject.Inject
 
@@ -20,7 +20,7 @@ internal class WelcomeNavEntryInstaller @Inject constructor() : MCNavEntryInstal
     override fun EntryProviderScope<NavKey>.install(navigator: MCNavigator) {
         entry<WelcomeKey> {
             WelcomeRoute(
-                onNavigateToSignIn = { navigator.navigate(SignInKey()) },
+                onNavigateToMain = { navigator.navigateAndClear(MainKey) },
                 modifier = Modifier.fillMaxSize()
             )
         }

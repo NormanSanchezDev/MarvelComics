@@ -26,9 +26,9 @@ android {
 }
 
 dependencies {
-
     // compose implementation
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.compose.material3)

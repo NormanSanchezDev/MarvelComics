@@ -14,21 +14,21 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  * Sends user actions as [WelcomeContract.Event] and turns each [WelcomeContract.Effect]
  * into the matching navigation callback.
  *
- * @param onNavigateToSignIn Called when the view model asks to open sign-in.
+ * @param onNavigateToMain Called when the view model asks to open the main shell.
  */
 @Composable
 fun WelcomeRoute(
-    onNavigateToSignIn: () -> Unit,
+    onNavigateToMain: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: WelcomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val currentOnNavigateToSignIn by rememberUpdatedState(onNavigateToSignIn)
+    val currentOnNavigateToMain by rememberUpdatedState(onNavigateToMain)
 
     LaunchedEffect(viewModel) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                WelcomeContract.Effect.NavigateToSignIn -> currentOnNavigateToSignIn()
+                WelcomeContract.Effect.NavigateToMain -> currentOnNavigateToMain()
             }
         }
     }

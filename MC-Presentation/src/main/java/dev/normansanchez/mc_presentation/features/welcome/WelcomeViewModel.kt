@@ -21,7 +21,7 @@ class WelcomeViewModel @Inject constructor(
 
     private val uiState = MutableStateFlow(getInitialState(
         localizable = localizable,
-        onGetStartedClicked = { sendEffect(WelcomeContract.Effect.NavigateToSignIn) }
+        onGetStartedClicked = { sendEffect(WelcomeContract.Effect.NavigateToMain) }
     ))
     override val state: StateFlow<WelcomeContract.State>
         get() = uiState.asStateFlow()
@@ -32,7 +32,7 @@ class WelcomeViewModel @Inject constructor(
 
     override fun event(event: WelcomeContract.Event) {
         when (event) {
-            WelcomeContract.Event.OnGetStartedClicked -> sendEffect(WelcomeContract.Effect.NavigateToSignIn)
+            WelcomeContract.Event.OnGetStartedClicked -> sendEffect(WelcomeContract.Effect.NavigateToMain)
         }
     }
 
