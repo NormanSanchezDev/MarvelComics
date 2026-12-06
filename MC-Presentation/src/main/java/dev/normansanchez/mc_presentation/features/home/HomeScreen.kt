@@ -11,6 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -23,7 +28,6 @@ import dev.normansanchez.mc_designsystem.components.list.MCRankedItem
 import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Home tab: the entry point of the multiverse archive.
@@ -96,15 +100,27 @@ private fun RecommendedMovies(
     uiState: HomeContract.State,
     horizontalPadding: PaddingValues
 ) {
+    var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+    var source by remember { mutableStateOf<Rect?>(null) }
+    val movies = uiState.recommendedMovies
+    val selectedIndex = movies.indexOfFirst { it.movie.url == selectedId }
     Column(verticalArrangement = Arrangement.spacedBy(MCSpacing.medium)) {
         MCText(
             model = uiState.recommendedMoviesTitle,
             modifier = Modifier.padding(horizontalPadding)
         )
         MCCarousel(
-            items = uiState.recommendedMovies,
-            contentPadding = horizontalPadding
+            items = remember(movies) { movies.map { it.card } },
+            contentPadding = horizontalPadding,
+            liftedIndex = selectedIndex,
+            onItemClick = { index, bounds ->
+                source = bounds
+                selectedId = movies[index].movie.url
+            }
         )
+    }
+    movies.getOrNull(selectedIndex)?.let { recommendation ->
+        HomeMovieDialog(recommendation, source, onDismiss = { selectedId = null })
     }
 }
 
@@ -133,7 +149,6 @@ private fun rememberPreviewState(): HomeContract.State {
     return remember(context) { HomeProvider.getInitialState(AndroidLocalizable(context)) }
 }
 
-@LightPreview
 @Composable
 fun HomeScreenPreview() {
     HomeScreen(uiState = rememberPreviewState())

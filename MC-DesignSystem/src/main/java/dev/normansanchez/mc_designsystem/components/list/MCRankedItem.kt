@@ -25,7 +25,6 @@ import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextType
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Everything [MCRankedItem] renders.
@@ -130,7 +129,6 @@ private fun MCRankedItemSample() {
     }
 }
 
-@LightPreview
 @Composable
 fun MCRankedItemPreview() = MCRankedItemSample()
 

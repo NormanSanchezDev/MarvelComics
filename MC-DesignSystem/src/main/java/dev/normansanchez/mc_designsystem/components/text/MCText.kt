@@ -22,7 +22,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Typography variants of [MCText], one per style defined in `MarvelTypography`.
@@ -233,17 +232,9 @@ private fun MCTextColorCatalog() {
     }
 }
 
-@LightPreview
-@Composable
-private fun MCTextTypesLightPreview() = MCTextTypeCatalog()
-
 @DarkPreview
 @Composable
 private fun MCTextTypesDarkPreview() = MCTextTypeCatalog()
-
-@LightPreview
-@Composable
-private fun MCTextColorsLightPreview() = MCTextColorCatalog()
 
 @DarkPreview
 @Composable

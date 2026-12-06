@@ -17,7 +17,6 @@ import dev.normansanchez.mc_designsystem.components.navigation.LocalMCNavigation
 import dev.normansanchez.mc_designsystem.components.navigation.MCNavigationScaffold
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 import dev.normansanchez.mc_presentation.features.characters.CharactersRoute
 import dev.normansanchez.mc_presentation.features.home.HomeRoute
 import dev.normansanchez.mc_presentation.features.more.MoreRoute
@@ -34,7 +33,7 @@ import dev.normansanchez.mc_presentation.features.series.SeriesRoute
 fun MainScreen(
     uiState: MainContract.State,
     onEvent: (MainContract.Event) -> Unit,
-    onCharacter: (Int) -> Unit = {},
+    onNavigateToCharacterDetail: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     MCNavigationScaffold(
@@ -44,7 +43,7 @@ fun MainScreen(
         onSelect = { id -> onEvent(MainContract.Event.OnTabSelected(id)) },
     ) { safeArea ->
         AnimatedContent(targetState = uiState.selected, label = "MainTabContent") { tab ->
-            MainTabContent(tab = tab, safeArea = safeArea, onCharacter = onCharacter)
+            MainTabContent(tab = tab, safeArea = safeArea, onNavigateToCharacterDetail = onNavigateToCharacterDetail)
         }
     }
 }
@@ -59,7 +58,7 @@ fun MainScreen(
 private fun MainTabContent(
     tab: MainTab,
     safeArea: PaddingValues,
-    onCharacter: (Int) -> Unit
+    onNavigateToCharacterDetail: (Int) -> Unit
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val contentPadding = PaddingValues(
@@ -70,7 +69,7 @@ private fun MainTabContent(
     )
     when (tab) {
         MainTab.HOME -> HomeRoute(contentPadding = contentPadding)
-        MainTab.CHARACTERS -> CharactersRoute(contentPadding = contentPadding, onCharacter = onCharacter)
+        MainTab.CHARACTERS -> CharactersRoute(contentPadding = contentPadding, onNavigateToCharacterDetail = onNavigateToCharacterDetail)
         MainTab.MOVIES -> MoviesRoute(contentPadding = contentPadding)
         MainTab.SERIES -> SeriesRoute(contentPadding = contentPadding)
         MainTab.MORE -> MoreRoute(contentPadding = contentPadding)
@@ -97,7 +96,6 @@ private fun MainScreenSample() {
     )
 }
 
-@LightPreview
 @Composable
 fun MainScreenPreview() = MainScreenSample()
 

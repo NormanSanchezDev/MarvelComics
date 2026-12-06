@@ -39,7 +39,6 @@ import dev.normansanchez.mc_designsystem.components.tooltip.MCTooltip
 import dev.normansanchez.mc_designsystem.foundations.MCIconSize
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Dimensions of the Material 3 horizontal floating toolbar.
@@ -189,7 +188,6 @@ private fun MCNavigationBarSample() {
     }
 }
 
-@LightPreview
 @Composable
 fun MCNavigationBarPreview() = MCNavigationBarSample()
 

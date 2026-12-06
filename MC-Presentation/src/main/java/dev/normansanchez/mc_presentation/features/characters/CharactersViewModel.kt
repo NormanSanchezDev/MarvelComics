@@ -5,63 +5,94 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.normansanchez.mc_core.localizable.Localizable
-import dev.normansanchez.mc_domain.characters.*
+import dev.normansanchez.mc_domain.characters.ObserveCharacters
+import dev.normansanchez.mc_domain.characters.RefreshCharacters
+import dev.normansanchez.mc_presentation.features.characters.CharactersProvider.getInitialState
+import dev.normansanchez.mc_presentation.features.characters.CharactersProvider.getState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class CharactersViewModel @Inject constructor(
-    localizable: Localizable,
-    observe: ObserveCharacters,
-    private val refresh: RefreshCharacters,
-    private val savedState: SavedStateHandle
+    private val localizable: Localizable,
+    observeCharacters: ObserveCharacters,
+    private val refreshCharacters: RefreshCharacters,
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel(), CharactersContract {
-    private val header = CharactersProvider.getInitialState(localizable)
-    private val query = savedState.getStateFlow("characterQuery", "")
-    private val failed = MutableStateFlow(false)
-    private var syncing: Job? = null
 
-    override val state = combine(observe(), query, failed) { roster, input, error ->
-        header.copy(query = input, results = roster.matchNames(input), loading = roster.isEmpty() && !error,
-            failed = error, hasCatalog = roster.isNotEmpty())
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, header)
+    private val initialState = getInitialState(localizable)
+    private val query = savedStateHandle.getStateFlow(QUERY_KEY, "")
+    private val visibleCount = savedStateHandle.getStateFlow(VISIBLE_COUNT_KEY, PAGE_SIZE)
+    private val hasFailed = MutableStateFlow(false)
+    private var syncJob: Job? = null
 
-    override val effect: Flow<CharactersContract.Effect> = emptyFlow()
+    override val state: StateFlow<CharactersContract.State> =
+        combine(observeCharacters(), query, visibleCount, hasFailed) { roster, query, visibleCount, hasFailed ->
+            getState(
+                initial = initialState,
+                localizable = localizable,
+                roster = roster,
+                query = query,
+                visibleCount = visibleCount,
+                hasFailed = hasFailed,
+                onRetryClicked = { event(CharactersContract.Event.OnRetryClicked) }
+            )
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, initialState)
+
+    private val uiEffect = MutableSharedFlow<CharactersContract.Effect>()
+    override val effect: Flow<CharactersContract.Effect>
+        get() = uiEffect.asSharedFlow()
 
     override fun event(event: CharactersContract.Event) {
         when (event) {
-            is CharactersContract.Event.Search -> savedState["characterQuery"] = event.value
-            CharactersContract.Event.Open -> sync(false)
-            CharactersContract.Event.Retry -> sync(true)
+            CharactersContract.Event.OnStart -> sync(retry = false)
+            CharactersContract.Event.OnRetryClicked -> sync(retry = true)
+            is CharactersContract.Event.OnQueryChanged -> {
+                savedStateHandle[QUERY_KEY] = event.value
+                savedStateHandle[VISIBLE_COUNT_KEY] = PAGE_SIZE
+            }
+            CharactersContract.Event.OnLoadMore -> loadMore()
+            is CharactersContract.Event.OnCharacterClicked ->
+                sendEffect(CharactersContract.Effect.NavigateToCharacterDetail(event.id))
         }
     }
 
     private fun sync(retry: Boolean) {
-        if (syncing?.isActive == true) return
-        syncing = viewModelScope.launch {
-            failed.value = false
+        if (syncJob?.isActive == true) return
+        syncJob = viewModelScope.launch {
+            hasFailed.value = false
             try {
-                refresh(retry)
-            } catch (e: CancellationException) {
-                throw e
+                refreshCharacters(retry)
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
-                failed.value = true
+                hasFailed.value = true
             }
         }
     }
-}
 
-internal fun List<CharacterSummary>.matchNames(input: String): List<CharacterSummary> {
-    val term = input.trim()
-    if (term.isEmpty()) return this
-    return filter { it.name.contains(term, ignoreCase = true) }
-        .sortedByDescending { it.name.equals(term, ignoreCase = true) }
-}
+    private fun loadMore() {
+        if (!state.value.hasMore) return
+        savedStateHandle[VISIBLE_COUNT_KEY] = visibleCount.value + PAGE_SIZE
+    }
 
-@HiltViewModel
-class CharacterDetailViewModel @Inject constructor(private val observe: ObserveCharacter) : ViewModel() {
-    fun character(id: Int) = observe(id)
+    private fun sendEffect(effect: CharactersContract.Effect) {
+        viewModelScope.launch { uiEffect.emit(effect) }
+    }
+
+    private companion object {
+        const val QUERY_KEY = "characterQuery"
+        const val VISIBLE_COUNT_KEY = "characterVisibleCount"
+        const val PAGE_SIZE = 30
+    }
 }

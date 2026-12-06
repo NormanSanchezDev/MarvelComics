@@ -1,83 +1,28 @@
 package dev.normansanchez.mc_designsystem.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import dev.normansanchez.mc_designsystem.foundations.ComicGold
 import dev.normansanchez.mc_designsystem.foundations.ComicGoldContainerDark
-import dev.normansanchez.mc_designsystem.foundations.ComicGoldContainerLight
-import dev.normansanchez.mc_designsystem.foundations.ComicGoldDark
 import dev.normansanchez.mc_designsystem.foundations.DarkBackground
 import dev.normansanchez.mc_designsystem.foundations.DarkOnSurface
 import dev.normansanchez.mc_designsystem.foundations.DarkOnSurfaceVariant
 import dev.normansanchez.mc_designsystem.foundations.DarkOutline
 import dev.normansanchez.mc_designsystem.foundations.DarkSurface
 import dev.normansanchez.mc_designsystem.foundations.DarkSurfaceVariant
-import dev.normansanchez.mc_designsystem.foundations.HeroBlue
 import dev.normansanchez.mc_designsystem.foundations.HeroBlueContainerDark
-import dev.normansanchez.mc_designsystem.foundations.HeroBlueContainerLight
 import dev.normansanchez.mc_designsystem.foundations.HeroBlueLight
-import dev.normansanchez.mc_designsystem.foundations.LightBackground
-import dev.normansanchez.mc_designsystem.foundations.LightOnSurface
-import dev.normansanchez.mc_designsystem.foundations.LightOnSurfaceVariant
-import dev.normansanchez.mc_designsystem.foundations.LightOutline
-import dev.normansanchez.mc_designsystem.foundations.LightSurface
-import dev.normansanchez.mc_designsystem.foundations.LightSurfaceVariant
 import dev.normansanchez.mc_designsystem.foundations.LocalMCExtendedColors
 import dev.normansanchez.mc_designsystem.foundations.MCDarkExtendedColors
 import dev.normansanchez.mc_designsystem.foundations.MCExtendedColors
-import dev.normansanchez.mc_designsystem.foundations.MCLightExtendedColors
 import dev.normansanchez.mc_designsystem.foundations.MarvelRed
 import dev.normansanchez.mc_designsystem.foundations.MarvelRedContainerDark
-import dev.normansanchez.mc_designsystem.foundations.MarvelRedContainerLight
-import dev.normansanchez.mc_designsystem.foundations.MarvelRedLight
 import dev.normansanchez.mc_designsystem.foundations.MarvelShapes
 import dev.normansanchez.mc_designsystem.foundations.MarvelTypography
-
-val MarvelLightColorScheme = lightColorScheme(
-    primary = MarvelRed,
-    onPrimary = Color.White,
-    primaryContainer = MarvelRedContainerLight,
-    onPrimaryContainer = Color(0xFF410002),
-
-    secondary = HeroBlue,
-    onSecondary = Color.White,
-    secondaryContainer = HeroBlueContainerLight,
-    onSecondaryContainer = Color(0xFF001B3E),
-
-    tertiary = ComicGoldDark,
-    onTertiary = Color.White,
-    tertiaryContainer = ComicGoldContainerLight,
-    onTertiaryContainer = Color(0xFF261A00),
-
-    background = LightBackground,
-    onBackground = LightOnSurface,
-
-    surface = LightSurface,
-    onSurface = LightOnSurface,
-    surfaceVariant = LightSurfaceVariant,
-    onSurfaceVariant = LightOnSurfaceVariant,
-    surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFF7F5F2),
-    surfaceContainer = LightSurfaceVariant,
-    surfaceContainerHigh = Color(0xFFEAE5DE),
-    surfaceContainerHighest = Color(0xFFE2DDD5),
-
-    outline = LightOutline,
-    outlineVariant = Color(0xFFCBC9D2),
-    error = Color(0xFFBA1A1A),
-    onError = Color.White,
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002)
-)
 
 val MarvelDarkColorScheme = darkColorScheme(
     primary = MarvelRed,
@@ -116,27 +61,14 @@ val MarvelDarkColorScheme = darkColorScheme(
     onErrorContainer = Color(0xFFFFDAD6)
 )
 
+/**
+ * App theme. Always dark, whatever the system setting is.
+ */
 @Composable
-fun MarvelComicsTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> MarvelDarkColorScheme
-        else -> MarvelLightColorScheme
-    }
-
-    val extendedColors = if (darkTheme) MCDarkExtendedColors else MCLightExtendedColors
-
-    CompositionLocalProvider(LocalMCExtendedColors provides extendedColors) {
+fun MarvelComicsTheme(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalMCExtendedColors provides MCDarkExtendedColors) {
         MaterialTheme(
-            colorScheme = colorScheme,
+            colorScheme = MarvelDarkColorScheme,
             shapes = MarvelShapes,
             typography = MarvelTypography,
             content = content
@@ -150,7 +82,7 @@ fun MarvelComicsTheme(
 object MarvelComicsTheme {
 
     /**
-     * Status colors (success, warning, info) for the current theme.
+     * Status colors (success, warning, info) of the dark theme.
      */
     val extendedColors: MCExtendedColors
         @Composable

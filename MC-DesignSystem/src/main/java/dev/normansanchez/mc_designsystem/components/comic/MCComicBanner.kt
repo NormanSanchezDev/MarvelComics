@@ -1,5 +1,7 @@
 package dev.normansanchez.mc_designsystem.components.comic
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,6 +15,12 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +35,11 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -39,7 +52,6 @@ import dev.normansanchez.mc_designsystem.foundations.ComicInk
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.foundations.MarvelRed
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Everything [MCComicBanner] renders.
@@ -70,7 +82,36 @@ fun MCComicBanner(
     onClick: (() -> Unit)? = null
 ) {
     val panelShape = MaterialTheme.shapes.extraSmall
-    Box(modifier = modifier.padding(end = ComicShadowOffset, bottom = ComicShadowOffset)) {
+    val preview = LocalInspectionMode.current
+    var shown by rememberSaveable { mutableStateOf(preview) }
+    var inView by remember { mutableStateOf(false) }
+    val tag = remember { Animatable(if (shown) 1f else 0f) }
+    val bubble = remember { Animatable(if (shown) 1f else 0f) }
+
+    LaunchedEffect(inView) {
+        if (!inView || shown) return@LaunchedEffect
+        tag.animateTo(1f, keyframes {
+            durationMillis = 220
+            0f at 75
+            1.12f at 140
+        })
+        bubble.animateTo(1f, keyframes {
+            durationMillis = 420
+            1.08f at 165
+            0.97f at 280
+        })
+        shown = true
+    }
+
+    Box(
+        modifier = modifier
+            .onGloballyPositioned { coordinates ->
+                if (!inView && coordinates.boundsInWindow().height >= coordinates.size.height * 0.25f) {
+                    inView = true
+                }
+            }
+            .padding(end = ComicShadowOffset, bottom = ComicShadowOffset)
+    ) {
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -89,10 +130,24 @@ fun MCComicBanner(
                     .padding(MCSpacing.medium),
                 verticalArrangement = Arrangement.spacedBy(MCSpacing.medium)
             ) {
-                ComicTag(text = model.tag)
-                SpeechBubble(text = model.message)
+                ComicTag(
+                    text = model.tag,
+                    modifier = Modifier.graphicsLayer {
+                        scaleX = tag.value
+                        scaleY = tag.value
+                        rotationZ = (1f - tag.value) * -12f
+                    }
+                )
+                SpeechBubble(
+                    text = model.message,
+                    modifier = Modifier.graphicsLayer {
+                        transformOrigin = TransformOrigin(TAIL_START_FRACTION, 1f)
+                        scaleX = bubble.value
+                        scaleY = bubble.value
+                    }
+                )
                 model.action?.let { action ->
-                    MCText(model = action, modifier = Modifier.align(Alignment.End))
+                    MCText(model = action, modifier = Modifier.align(Alignment.End).graphicsLayer { alpha = if (shown) 1f else 0f })
                 }
             }
         }
@@ -103,9 +158,9 @@ fun MCComicBanner(
  * Tilted red label with white text, like the shout boxes of a comic page.
  */
 @Composable
-private fun ComicTag(text: MCTextModel) {
+private fun ComicTag(text: MCTextModel, modifier: Modifier) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .rotate(TAG_ROTATION_DEGREES)
             .background(MarvelRed)
             .border(width = ComicStroke, color = ComicInk)
@@ -121,10 +176,10 @@ private fun ComicTag(text: MCTextModel) {
  * White speech bubble with an ink outline and a tail pointing down to the left.
  */
 @Composable
-private fun SpeechBubble(text: MCTextModel) {
+private fun SpeechBubble(text: MCTextModel, modifier: Modifier) {
     val shape = SpeechBubbleShape(tailHeight = SpeechTailHeight, cornerRadius = SpeechCornerRadius)
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(color = Color.White, shape = shape)
             .border(width = ComicStroke, color = ComicInk, shape = shape)
@@ -213,7 +268,6 @@ private fun MCComicBannerSample() {
     )
 }
 
-@LightPreview
 @Composable
 fun MCComicBannerPreview() = MCComicBannerSample()
 

@@ -26,7 +26,6 @@ import dev.normansanchez.mc_designsystem.components.logo.MCLogo
 import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.BODY_WIDTH_FRACTION
 import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.HERO_HEIGHT_FRACTION
 import dev.normansanchez.mc_presentation.features.welcome.WelcomeProvider.WATERMARK_ALPHA
@@ -150,7 +149,6 @@ private fun rememberPreviewState(): WelcomeContract.State {
     }
 }
 
-@LightPreview
 @Composable
 fun WelcomeScreenPreview() {
     WelcomeScreen(uiState = rememberPreviewState())

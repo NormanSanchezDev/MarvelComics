@@ -37,26 +37,6 @@ data class MCExtendedColors(
     val brandGradientEnd: Color,
 )
 
-internal val MCLightExtendedColors = MCExtendedColors(
-    success = Color(0xFF1B6D2F),
-    onSuccess = Color.White,
-    successContainer = Color(0xFFA4F4AA),
-    onSuccessContainer = Color(0xFF002109),
-    warning = Color(0xFF7A5900),
-    onWarning = Color.White,
-    warningContainer = ComicGoldContainerLight,
-    onWarningContainer = Color(0xFF261A00),
-    info = HeroBlue,
-    onInfo = Color.White,
-    infoContainer = HeroBlueContainerLight,
-    onInfoContainer = Color(0xFF001B3E),
-    ink = LightOnSurface,
-    onInk = DarkOnSurface,
-    scan = MarvelRed,
-    brandGradientStart = MarvelRed,
-    brandGradientEnd = MarvelRedDark
-)
-
 internal val MCDarkExtendedColors = MCExtendedColors(
     success = Color(0xFF88D78F),
     onSuccess = Color(0xFF003914),
@@ -80,4 +60,4 @@ internal val MCDarkExtendedColors = MCExtendedColors(
 /**
  * Provides [MCExtendedColors] down the composition tree.
  */
-val LocalMCExtendedColors = staticCompositionLocalOf { MCLightExtendedColors }
+val LocalMCExtendedColors = staticCompositionLocalOf { MCDarkExtendedColors }

@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Full-screen backdrop: theme background with a soft primary wash at the top and a
@@ -62,7 +61,6 @@ private const val HERO_GLOW_ALPHA = 0.22f
 private const val HERO_GLOW_CENTER_FRACTION = 0.38f
 private const val HERO_GLOW_RADIUS_FRACTION = 0.75f
 
-@LightPreview
 @Composable
 fun MCBackgroundPreview() = MCBackground {
     MCText(model = MCTextModel("Lorem ipsum"))

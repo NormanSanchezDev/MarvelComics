@@ -15,7 +15,6 @@ import dev.normansanchez.mc_designsystem.components.image.MCImage
 import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Series tab: the Marvel TV and streaming series.
@@ -56,7 +55,6 @@ private fun rememberPreviewState(): SeriesContract.State {
     return remember(context) { SeriesProvider.getInitialState(AndroidLocalizable(context)) }
 }
 
-@LightPreview
 @Composable
 fun SeriesScreenPreview() {
     SeriesScreen(uiState = rememberPreviewState())

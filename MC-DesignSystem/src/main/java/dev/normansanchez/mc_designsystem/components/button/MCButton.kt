@@ -21,7 +21,6 @@ import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextType
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * Visual hierarchy of [MCButton].
@@ -149,7 +148,6 @@ private fun MCButtonCatalog() {
     }
 }
 
-@LightPreview
 @Composable
 fun MCButtonPreview() = MCButtonCatalog()
 

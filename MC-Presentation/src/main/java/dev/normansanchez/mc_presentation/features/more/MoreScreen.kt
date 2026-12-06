@@ -15,7 +15,6 @@ import dev.normansanchez.mc_designsystem.components.image.MCImage
 import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.foundations.MCSpacing
 import dev.normansanchez.mc_designsystem.utilities.DarkPreview
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
 
 /**
  * More tab: settings, about and credits.
@@ -56,7 +55,6 @@ private fun rememberPreviewState(): MoreContract.State {
     return remember(context) { MoreProvider.getInitialState(AndroidLocalizable(context)) }
 }
 
-@LightPreview
 @Composable
 fun MoreScreenPreview() {
     MoreScreen(uiState = rememberPreviewState())

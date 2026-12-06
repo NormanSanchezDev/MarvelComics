@@ -11,15 +11,9 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.tooling.preview.PreviewWrapperProvider
 import dev.normansanchez.mc_designsystem.theme.MarvelComicsTheme
 
-@PreviewWrapper(wrapper = MarvelComicsThemeWrapper::class)
-@Preview(
-    name = "Light Mode",
-    showSystemUi = false,
-    uiMode = Configuration.UI_MODE_NIGHT_NO or Configuration.UI_MODE_TYPE_NORMAL
-)
-annotation class LightPreview
-
-
+/**
+ * Preview in the app's only theme, which is dark.
+ */
 @PreviewWrapper(wrapper = MarvelComicsThemeWrapper::class)
 @Preview(
     name = "Dark Mode",

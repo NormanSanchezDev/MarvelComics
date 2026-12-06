@@ -16,7 +16,7 @@ import dev.normansanchez.mc_designsystem.components.text.MCText
 import dev.normansanchez.mc_designsystem.components.text.MCTextColor
 import dev.normansanchez.mc_designsystem.components.text.MCTextModel
 import dev.normansanchez.mc_designsystem.components.text.MCTextType
-import dev.normansanchez.mc_designsystem.utilities.LightPreview
+import dev.normansanchez.mc_designsystem.utilities.DarkPreview
 
 @Composable
 fun MCLogo(modifier: Modifier = Modifier) {
@@ -49,6 +49,6 @@ private fun Modifier.cropBelowBaseline(): Modifier = layout { measurable, constr
     layout(placeable.width, height) { placeable.place(0, 0) }
 }
 
-@LightPreview
+@DarkPreview
 @Composable
 fun MCLogoPreview() = MCLogo()
