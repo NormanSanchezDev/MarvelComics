@@ -1,27 +1,11 @@
 plugins {
+    alias(libs.plugins.marvelcomics.android.library)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
-    alias(libs.plugins.android.library)
 }
 
 android {
     namespace = "dev.normansanchez.mc_data"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
-
-    defaultConfig {
-        minSdk = 35
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
 }
 
 dependencies {
@@ -31,8 +15,8 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     ksp(libs.kotlin.metadata.jvm)
-    // retrofit
     implementation(libs.retrofit)
+    api(libs.okhttp)
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.javax.inject)
 

@@ -41,3 +41,5 @@ graphify*.html
 # rtk
 .rtk/
 rtk*.log
+/build-logic/.gradle
+/build-logic/**/build

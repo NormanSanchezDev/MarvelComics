@@ -9,6 +9,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dev.normansanchez.mc_domain.characters.CharactersRepository
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import java.time.Clock
 import javax.inject.Singleton
@@ -24,8 +25,9 @@ internal abstract class CharactersDataModule {
 
         @Provides fun local(database: CharactersDatabase) = database.characters()
         @Provides fun clock(): Clock = Clock.systemUTC()
-        @Provides @Singleton fun remote(): CharactersRemoteDataSource = Retrofit.Builder()
+        @Provides @Singleton fun remote(client: OkHttpClient): CharactersRemoteDataSource = Retrofit.Builder()
             .baseUrl("https://akabab.github.io/superhero-api/api/")
+            .client(client)
             .build().create(CharactersRemoteDataSource::class.java)
     }
 }

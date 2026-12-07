@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.application)
+    alias(libs.plugins.marvelcomics.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
@@ -7,36 +7,11 @@ plugins {
 
 android {
     namespace = "dev.normansanchez.marvelcomics"
-    compileSdk {
-
-        version = release(37) {
-
-            minorApiLevel = 1
-
-        }
-
-    }
 
     defaultConfig {
         applicationId = "dev.normansanchez.marvelcomics"
-        minSdk = 35
-        36.also { targetSdk = it }
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            optimization {
-                enable = false
-            }
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
         compose = true
@@ -44,14 +19,12 @@ android {
 }
 
 dependencies {
-    // Modules
     implementation(project(":MC-Data"))
     implementation(project(":MC-Domain"))
     implementation(project(":MC-DesignSystem"))
     implementation(project(":MC-Presentation"))
     implementation(project(":MC-Navigation"))
 
-    // Compose
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -60,8 +33,10 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network)
+    implementation(libs.okhttp)
 
-    // Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     ksp(libs.kotlin.metadata.jvm)

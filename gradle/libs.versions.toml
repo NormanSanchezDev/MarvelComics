@@ -23,6 +23,7 @@ lifecycle-viewmodel-ktx = "2.11.1"
 kotlinxSerialization = "1.13.0"
 javaxInject = "1"
 retrofit = "2.9.0"
+okhttp = "5.5.1"
 
 room = "2.8.5"
 coil = "3.6.3"
@@ -50,6 +51,8 @@ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 org-json = { group = "org.json", name = "json", version.ref = "json" }
 
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle-viewmodel-ktx" }
@@ -79,4 +82,6 @@ android-library = { id = "com.android.library", version.ref = "agp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+marvelcomics-android-application = { id = "marvelcomics.android.application" }
+marvelcomics-android-library = { id = "marvelcomics.android.library" }
 
