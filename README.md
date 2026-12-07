@@ -1,7 +1,4 @@
 <div align="center">
-
-<img src="docs/images/readme-banner.png" alt="Marvel Comics: pantallas de Personajes, Home y Películas sobre fondo oscuro con la paleta de la app" width="100%"/>
-
 # Marvel Comics
 
 **Cómics, personajes, películas y series de Marvel en una app Android nativa.**
@@ -16,7 +13,8 @@
 
 ---
 
-<img src="/evidence/marvel-demo-optimized.gif" alt="Demo de la app" width="100%" />
+<img width="360" src="https://github.com/user-attachments/assets/53e4af78-fc29-4828-8498-65f0c6c60c22" />
+
 
 ## Qué es
 
