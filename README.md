@@ -16,6 +16,8 @@
 
 ---
 
+<img src="/evidence/marvel-demo.gif" alt="Demo de la app" width="100%" />
+
 ## Qué es
 
 Marvel Comics reúne en un solo sitio el universo Marvel: el catálogo de personajes con sus estadísticas de poder, la línea temporal del cine (MCU), las series y los cómics más visitados. La app usa solo tema oscuro, con el rojo Marvel como color principal y el dorado de cómic para los acentos.
