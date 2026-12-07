@@ -1,28 +1,14 @@
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.marvelcomics.android.library)
 }
 
 android {
     namespace = "dev.normansanchez.mc_domain"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
-
-    defaultConfig {
-        minSdk = 35
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
 }
 
 dependencies {
+    api(libs.coroutines.core)
+    implementation(libs.javax.inject)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)

@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="glowRed" cx="0.18" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#E62429" stop-opacity="0.45"/>
+      <stop offset="0.45" stop-color="#93000A" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#101114" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="0.85" cy="0.95" r="0.5">
+      <stop offset="0" stop-color="#FFD969" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#101114" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="halftone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.6" fill="#F2F2F5" fill-opacity="0.07"/>
+    </pattern>
+    <pattern id="halftoneRed" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#000000" fill-opacity="0.22"/>
+    </pattern>
+    <linearGradient id="heroFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E62429"/>
+      <stop offset="0.55" stop-color="#93000A"/>
+      <stop offset="1" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="posterA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6E6E"/>
+      <stop offset="1" stop-color="#5D0008"/>
+    </linearGradient>
+    <linearGradient id="posterB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#90CAF9"/>
+      <stop offset="1" stop-color="#004788"/>
+    </linearGradient>
+    <linearGradient id="posterC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE082"/>
+      <stop offset="1" stop-color="#5D4600"/>
+    </linearGradient>
+    <linearGradient id="posterD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B39DDB"/>
+      <stop offset="1" stop-color="#2A1B5C"/>
+    </linearGradient>
+    <linearGradient id="slide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#004788"/>
+      <stop offset="0.5" stop-color="#1B2C4A"/>
+      <stop offset="1" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.45" stop-color="#101114" stop-opacity="0"/>
+      <stop offset="1" stop-color="#101114" stop-opacity="0.95"/>
+    </linearGradient>
+    <clipPath id="screen">
+      <rect x="8" y="8" width="224" height="484" rx="26"/>
+    </clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <g id="navbar">
+      <rect x="22" y="432" width="196" height="42" rx="21" fill="#E62429"/>
+      <rect x="22" y="432" width="196" height="42" rx="21" fill="url(#halftoneRed)" opacity="0.4"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="#101114"/>
+  <rect width="1280" height="720" fill="url(#halftone)"/>
+  <rect width="1280" height="720" fill="url(#glowRed)"/>
+  <rect width="1280" height="720" fill="url(#glowGold)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#E62429"/>
+
+  <g transform="translate(72 0)">
+    <rect x="0" y="138" width="44" height="4" rx="2" fill="#FFD969"/>
+    <text x="56" y="145" fill="#FFD969" font-size="15" font-weight="800" letter-spacing="4">THE INFINITY ARCHIVE</text>
+    <text x="-4" y="236" fill="#F2F2F5" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="84" letter-spacing="1">EXPLORE THE</text>
+    <text x="-4" y="320" fill="#E62429" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="84" letter-spacing="1">MULTIVERSE</text>
+    <text x="0" y="372" fill="#B8BCC8" font-size="19">Cómics, personajes, películas y series de Marvel</text>
+    <text x="0" y="398" fill="#B8BCC8" font-size="19">en una app Android nativa y siempre oscura.</text>
+
+    <g font-size="13" font-weight="700" fill="#F2F2F5">
+      <rect x="0" y="436" width="86" height="32" rx="16" fill="#23262E" stroke="#8A8F9E" stroke-opacity="0.5"/>
+      <text x="43" y="457" text-anchor="middle">Kotlin</text>
+      <rect x="96" y="436" width="140" height="32" rx="16" fill="#23262E" stroke="#8A8F9E" stroke-opacity="0.5"/>
+      <text x="166" y="457" text-anchor="middle">Jetpack Compose</text>
+      <rect x="246" y="436" width="64" height="32" rx="16" fill="#23262E" stroke="#8A8F9E" stroke-opacity="0.5"/>
+      <text x="278" y="457" text-anchor="middle">MVI</text>
+      <rect x="0" y="478" width="70" height="32" rx="16" fill="#23262E" stroke="#8A8F9E" stroke-opacity="0.5"/>
+      <text x="35" y="499" text-anchor="middle">Hilt</text>
+      <rect x="80" y="478" width="76" height="32" rx="16" fill="#23262E" stroke="#8A8F9E" stroke-opacity="0.5"/>
+      <text x="118" y="499" text-anchor="middle">Room</text>
+      <rect x="166" y="478" width="130" height="32" rx="16" fill="#23262E" stroke="#8A8F9E" stroke-opacity="0.5"/>
+      <text x="231" y="499" text-anchor="middle">Navigation 3</text>
+      <rect x="306" y="478" width="96" height="32" rx="16" fill="#5D4600" stroke="#FFD969" stroke-opacity="0.7"/>
+      <text x="354" y="499" text-anchor="middle" fill="#FFD969">Material 3</text>
+    </g>
+
+    <g transform="translate(0 572)">
+      <circle cx="10" cy="10" r="10" fill="#E62429"/>
+      <circle cx="40" cy="10" r="10" fill="#FFD969"/>
+      <circle cx="70" cy="10" r="10" fill="#90CAF9"/>
+      <circle cx="100" cy="10" r="10" fill="#23262E" stroke="#8A8F9E" stroke-opacity="0.6"/>
+      <text x="128" y="15" fill="#8A8F9E" font-size="13" letter-spacing="1">MARVEL RED · COMIC GOLD · HERO BLUE · INK</text>
+    </g>
+  </g>
+
+  <g transform="translate(590 150) rotate(-6 120 250)" filter="url(#shadow)">
+    <rect x="0" y="0" width="240" height="500" rx="34" fill="#0B0C0E" stroke="#2A2D35" stroke-width="2"/>
+    <g clip-path="url(#screen)">
+      <rect x="8" y="8" width="224" height="484" fill="#101114"/>
+      <text x="22" y="50" fill="#FFD969" font-size="8" font-weight="800" letter-spacing="1.6">THE ROSTER</text>
+      <text x="22" y="74" fill="#F2F2F5" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="22">CHARACTERS</text>
+      <text x="22" y="90" fill="#B8BCC8" font-size="8">Heroes, villains and everyone in between.</text>
+      <rect x="22" y="102" width="196" height="30" rx="15" fill="#23262E"/>
+      <circle cx="40" cy="117" r="5" fill="none" stroke="#B8BCC8" stroke-width="1.6"/>
+      <line x1="44" y1="121" x2="48" y2="125" stroke="#B8BCC8" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="56" y="120" fill="#8A8F9E" font-size="9">Search by name</text>
+
+      <g>
+        <rect x="22" y="144" width="94" height="128" rx="12" fill="url(#posterA)"/>
+        <rect x="22" y="144" width="94" height="128" rx="12" fill="url(#scrim)"/>
+        <rect x="30" y="250" width="56" height="7" rx="3.5" fill="#F2F2F5"/>
+        <rect x="30" y="261" width="36" height="5" rx="2.5" fill="#B8BCC8"/>
+        <rect x="124" y="144" width="94" height="128" rx="12" fill="url(#posterB)"/>
+        <rect x="124" y="144" width="94" height="128" rx="12" fill="url(#scrim)"/>
+        <rect x="132" y="250" width="62" height="7" rx="3.5" fill="#F2F2F5"/>
+        <rect x="132" y="261" width="30" height="5" rx="2.5" fill="#B8BCC8"/>
+        <rect x="22" y="280" width="94" height="128" rx="12" fill="url(#posterC)"/>
+        <rect x="22" y="280" width="94" height="128" rx="12" fill="url(#scrim)"/>
+        <rect x="30" y="386" width="48" height="7" rx="3.5" fill="#F2F2F5"/>
+        <rect x="30" y="397" width="40" height="5" rx="2.5" fill="#B8BCC8"/>
+        <rect x="124" y="280" width="94" height="128" rx="12" fill="url(#posterD)"/>
+        <rect x="124" y="280" width="94" height="128" rx="12" fill="url(#scrim)"/>
+        <rect x="132" y="386" width="58" height="7" rx="3.5" fill="#F2F2F5"/>
+        <rect x="132" y="397" width="34" height="5" rx="2.5" fill="#B8BCC8"/>
+      </g>
+
+      <use href="#navbar"/>
+      <rect x="35" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="80" cy="453" r="14" fill="#FFFFFF"/>
+      <circle cx="76" cy="451" r="3" fill="#E62429"/>
+      <circle cx="84" cy="451" r="3" fill="#E62429"/>
+      <rect x="72" y="456" width="16" height="5" rx="2.5" fill="#E62429"/>
+      <rect x="114" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <rect x="153" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="198" cy="453" r="1.6" fill="#FFFFFF"/>
+      <circle cx="192" cy="453" r="1.6" fill="#FFFFFF"/>
+      <circle cx="204" cy="453" r="1.6" fill="#FFFFFF"/>
+    </g>
+  </g>
+
+  <g transform="translate(1000 150) rotate(6 120 250)" filter="url(#shadow)">
+    <rect x="0" y="0" width="240" height="500" rx="34" fill="#0B0C0E" stroke="#2A2D35" stroke-width="2"/>
+    <g clip-path="url(#screen)">
+      <rect x="8" y="8" width="224" height="484" fill="url(#slide)"/>
+      <rect x="8" y="8" width="224" height="484" fill="url(#halftone)"/>
+      <circle cx="170" cy="140" r="90" fill="#90CAF9" fill-opacity="0.12"/>
+      <circle cx="170" cy="140" r="52" fill="#90CAF9" fill-opacity="0.12"/>
+      <rect x="8" y="8" width="224" height="484" fill="url(#scrim)"/>
+      <g transform="translate(30 0)">
+      <rect x="22" y="238" width="52" height="18" rx="9" fill="#5D4600"/>
+      <text x="48" y="250" text-anchor="middle" fill="#FFD969" font-size="8" font-weight="800">PHASE 2</text>
+      <text x="22" y="286" fill="#F2F2F5" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="24">THE WINTER</text>
+      <text x="22" y="312" fill="#F2F2F5" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="24">SOLDIER</text>
+      <text x="22" y="330" fill="#B8BCC8" font-size="9">2014 · 136 min</text>
+      <rect x="22" y="344" width="112" height="32" rx="16" fill="#E62429"/>
+      <path d="M38 353 L38 367 L49 360 Z" fill="#FFFFFF"/>
+      <text x="57" y="364" fill="#FFFFFF" font-size="9" font-weight="800">Watch now</text>
+      <text x="22" y="400" fill="#FFD969" font-size="9" font-weight="700">More about the film</text>
+      <path d="M118 394 L122 398 L126 394" fill="none" stroke="#FFD969" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="102" cy="418" r="3" fill="#FFFFFF"/>
+      <rect x="110" y="415" width="16" height="6" rx="3" fill="#E62429"/>
+      <circle cx="134" cy="418" r="3" fill="#FFFFFF" fill-opacity="0.4"/>
+      </g>
+
+      <use href="#navbar"/>
+      <rect x="35" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <rect x="74" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="120" cy="453" r="14" fill="#FFFFFF"/>
+      <rect x="113" y="447" width="14" height="12" rx="2" fill="#E62429"/>
+      <rect x="153" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="198" cy="453" r="1.6" fill="#FFFFFF"/>
+      <circle cx="192" cy="453" r="1.6" fill="#FFFFFF"/>
+      <circle cx="204" cy="453" r="1.6" fill="#FFFFFF"/>
+    </g>
+  </g>
+
+  <g transform="translate(790 100)" filter="url(#shadow)">
+    <rect x="0" y="0" width="240" height="500" rx="34" fill="#0B0C0E" stroke="#3A3D46" stroke-width="2"/>
+    <g clip-path="url(#screen)">
+      <rect x="8" y="8" width="224" height="484" fill="#101114"/>
+      <rect x="8" y="8" width="224" height="150" fill="url(#heroFade)"/>
+      <rect x="8" y="8" width="224" height="150" fill="url(#halftoneRed)"/>
+      <rect x="22" y="36" width="72" height="20" fill="#E62429" stroke="#FFFFFF" stroke-width="1.2"/>
+      <text x="58" y="51" text-anchor="middle" fill="#FFFFFF" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="13" letter-spacing="0.5">COMICS</text>
+      <text x="22" y="104" fill="#FFD969" font-size="8" font-weight="800" letter-spacing="1.6">THE INFINITY ARCHIVE</text>
+      <text x="22" y="128" fill="#F2F2F5" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="24">HOME</text>
+      <text x="22" y="144" fill="#F2F2F5" fill-opacity="0.8" font-size="8">Your daily dose of the Marvel multiverse.</text>
+
+      <text x="22" y="176" fill="#F2F2F5" font-size="10" font-weight="800">Recommended movies</text>
+      <rect x="22" y="184" width="64" height="92" rx="10" fill="url(#posterA)"/>
+      <rect x="94" y="184" width="64" height="92" rx="10" fill="url(#posterC)"/>
+      <rect x="166" y="184" width="64" height="92" rx="10" fill="url(#posterB)"/>
+      <rect x="22" y="184" width="64" height="92" rx="10" fill="url(#scrim)"/>
+      <rect x="94" y="184" width="64" height="92" rx="10" fill="url(#scrim)"/>
+      <rect x="166" y="184" width="64" height="92" rx="10" fill="url(#scrim)"/>
+      <rect x="28" y="262" width="40" height="5" rx="2.5" fill="#F2F2F5"/>
+      <rect x="100" y="262" width="44" height="5" rx="2.5" fill="#F2F2F5"/>
+      <rect x="172" y="262" width="36" height="5" rx="2.5" fill="#F2F2F5"/>
+
+      <rect x="22" y="288" width="196" height="64" rx="12" fill="#FFD969"/>
+      <rect x="22" y="288" width="196" height="64" rx="12" fill="url(#halftoneRed)" opacity="0.35"/>
+      <text x="32" y="304" fill="#111114" font-size="7" font-weight="900" letter-spacing="1">PSST, TRUE BELIEVER!</text>
+      <text x="32" y="317" fill="#111114" font-size="7.5">Want to know how to watch the whole</text>
+      <text x="32" y="327" fill="#111114" font-size="7.5">Marvel Universe from the very first movie?</text>
+      <rect x="32" y="333" width="88" height="13" rx="6.5" fill="#111114"/>
+      <text x="76" y="342" text-anchor="middle" fill="#FFD969" font-size="6.5" font-weight="900">SHOW ME THE ORDER!</text>
+
+      <text x="22" y="370" fill="#F2F2F5" font-size="10" font-weight="800">Most visited comics</text>
+      <text x="22" y="396" fill="#E62429" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="20">1</text>
+      <rect x="38" y="378" width="22" height="30" rx="4" fill="url(#posterD)"/>
+      <text x="68" y="390" fill="#F2F2F5" font-size="8.5" font-weight="700">Amazing Fantasy #15</text>
+      <text x="68" y="402" fill="#B8BCC8" font-size="7">1962 · Lee, Ditko</text>
+      <text x="22" y="434" fill="#E62429" font-family="Impact, 'Anton', 'Arial Black', sans-serif" font-size="20" opacity="0.5">2</text>
+
+      <use href="#navbar"/>
+      <circle cx="41" cy="453" r="14" fill="#FFFFFF"/>
+      <path d="M34 454 L41 447 L48 454 L48 460 L34 460 Z" fill="#E62429"/>
+      <rect x="74" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <rect x="114" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <rect x="153" y="447" width="12" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="198" cy="453" r="1.6" fill="#FFFFFF"/>
+      <circle cx="192" cy="453" r="1.6" fill="#FFFFFF"/>
+      <circle cx="204" cy="453" r="1.6" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>
