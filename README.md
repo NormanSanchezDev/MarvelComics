@@ -16,7 +16,7 @@
 
 ---
 
-<img src="/evidence/marvel-demo.gif" alt="Demo de la app" width="100%" />
+<img src="/evidence/marvel-demo-optimized.gif" alt="Demo de la app" width="100%" />
 
 ## Qué es
 
